@@ -1,16 +1,15 @@
-package br.edu.fametro.cadastro_produtos.dto;
+package br.edu.fametro.cadastro_produtos.recorde;
 
 import br.edu.fametro.cadastro_produtos.model.Produto;
-import java.math.BigDecimal;
 
-public record ProdutoResponseDTO(
+public record ProdutoResponse(
         Long id,
         String nome,
         String categoria,
-        BigDecimal precoUnitario,
+        float precoUnitario,
         Integer quantidadeEstoque
 ) {
-    public ProdutoResponseDTO(Produto p) {
+    public ProdutoResponse(Produto p) {
         this(p.getId(), p.getNome(), p.getCategoria(), p.getPrecoUnitario(), p.getQuantidadeEstoque());
     }
 }

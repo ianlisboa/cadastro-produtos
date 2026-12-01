@@ -15,6 +15,6 @@ public class Produto {
 
     private String nome;
     private String categoria;
-    private BigDecimal precoUnitario;
+    private float precoUnitario;
     private Integer quantidadeEstoque;
 }

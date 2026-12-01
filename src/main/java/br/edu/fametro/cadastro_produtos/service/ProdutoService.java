@@ -1,7 +1,7 @@
 package br.edu.fametro.cadastro_produtos.service;
 
-import br.edu.fametro.cadastro_produtos.dto.ProdutoRequestDTO;
-import br.edu.fametro.cadastro_produtos.dto.ProdutoResponseDTO;
+import br.edu.fametro.cadastro_produtos.recorde.ProdutoRequest;
+import br.edu.fametro.cadastro_produtos.recorde.ProdutoResponse;
 import br.edu.fametro.cadastro_produtos.exception.ProdutoNaoEncontradoException;
 import br.edu.fametro.cadastro_produtos.model.Produto;
 import br.edu.fametro.cadastro_produtos.repository.ProdutoRepository;
@@ -16,24 +16,24 @@ public class ProdutoService {
 
     private final ProdutoRepository repository;
 
-    public ProdutoResponseDTO cadastrar(ProdutoRequestDTO dto) {
+    public ProdutoResponse cadastrar(ProdutoRequest request) {
         Produto produto = new Produto();
-        copiarDados(dto, produto);
-        return new ProdutoResponseDTO(repository.save(produto));
+        copiarDados(request, produto);
+        return new ProdutoResponse(repository.save(produto));
     }
 
-    public List<ProdutoResponseDTO> listar() {
-        return repository.findAll().stream().map(ProdutoResponseDTO::new).toList();
+    public List<ProdutoResponse> listar() {
+        return repository.findAll().stream().map(ProdutoResponse::new).toList();
     }
 
-    public ProdutoResponseDTO buscarPorId(Long id) {
-        return new ProdutoResponseDTO(buscarEntidade(id));
+    public ProdutoResponse buscarPorId(Long id) {
+        return new ProdutoResponse(buscarEntidade(id));
     }
 
-    public ProdutoResponseDTO atualizar(Long id, ProdutoRequestDTO dto) {
+    public ProdutoResponse atualizar(Long id, ProdutoRequest request) {
         Produto produto = buscarEntidade(id);
-        copiarDados(dto, produto);
-        return new ProdutoResponseDTO(repository.save(produto));
+        copiarDados(request, produto);
+        return new ProdutoResponse(repository.save(produto));
     }
 
     public void excluir(Long id) {
@@ -44,10 +44,10 @@ public class ProdutoService {
         return repository.findById(id).orElseThrow(() -> new ProdutoNaoEncontradoException(id));
     }
 
-    private void copiarDados(ProdutoRequestDTO dto, Produto produto) {
-        produto.setNome(dto.nome());
-        produto.setCategoria(dto.categoria());
-        produto.setPrecoUnitario(dto.precoUnitario());
-        produto.setQuantidadeEstoque(dto.quantidadeEstoque());
+    private void copiarDados(ProdutoRequest request, Produto produto) {
+        produto.setNome(request.nome());
+        produto.setCategoria(request.categoria());
+        produto.setPrecoUnitario(request.precoUnitario());
+        produto.setQuantidadeEstoque(request.quantidadeEstoque());
     }
 }

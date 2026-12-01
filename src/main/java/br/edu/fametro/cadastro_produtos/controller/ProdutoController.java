@@ -1,7 +1,7 @@
 package br.edu.fametro.cadastro_produtos.controller;
 
-import br.edu.fametro.cadastro_produtos.dto.ProdutoRequestDTO;
-import br.edu.fametro.cadastro_produtos.dto.ProdutoResponseDTO;
+import br.edu.fametro.cadastro_produtos.recorde.ProdutoRequest;
+import br.edu.fametro.cadastro_produtos.recorde.ProdutoResponse;
 import br.edu.fametro.cadastro_produtos.service.ProdutoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,23 +19,23 @@ public class ProdutoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProdutoResponseDTO cadastrar(@Valid @RequestBody ProdutoRequestDTO dto) {
-        return service.cadastrar(dto);
+    public ProdutoResponse cadastrar(@Valid @RequestBody ProdutoRequest recorde) {
+        return service.cadastrar(recorde);
     }
 
     @GetMapping
-    public List<ProdutoResponseDTO> listar() {
+    public List<ProdutoResponse> listar() {
         return service.listar();
     }
 
     @GetMapping("/{id}")
-    public ProdutoResponseDTO buscarPorId(@PathVariable Long id) {
+    public ProdutoResponse buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
-    public ProdutoResponseDTO atualizar(@PathVariable Long id, @Valid @RequestBody ProdutoRequestDTO dto) {
-        return service.atualizar(id, dto);
+    public ProdutoResponse atualizar(@PathVariable Long id, @Valid @RequestBody ProdutoRequest recorde) {
+        return service.atualizar(id, recorde);
     }
 
     @DeleteMapping("/{id}")
