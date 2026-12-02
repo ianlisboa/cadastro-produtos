@@ -1,4 +1,4 @@
-package br.edu.fametro.cadastro_produtos.recorde;
+package br.edu.fametro.cadastro_produtos.record;
 
 import br.edu.fametro.cadastro_produtos.model.Produto;
 

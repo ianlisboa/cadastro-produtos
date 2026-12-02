@@ -1,7 +1,7 @@
 package br.edu.fametro.cadastro_produtos.service;
 
-import br.edu.fametro.cadastro_produtos.recorde.ProdutoRequest;
-import br.edu.fametro.cadastro_produtos.recorde.ProdutoResponse;
+import br.edu.fametro.cadastro_produtos.record.ProdutoRequest;
+import br.edu.fametro.cadastro_produtos.record.ProdutoResponse;
 import br.edu.fametro.cadastro_produtos.exception.ProdutoNaoEncontradoException;
 import br.edu.fametro.cadastro_produtos.model.Produto;
 import br.edu.fametro.cadastro_produtos.repository.ProdutoRepository;

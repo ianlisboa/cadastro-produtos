@@ -2,7 +2,6 @@ package br.edu.fametro.cadastro_produtos.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "produtos")

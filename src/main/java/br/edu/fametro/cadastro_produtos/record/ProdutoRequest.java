@@ -1,4 +1,4 @@
-package br.edu.fametro.cadastro_produtos.recorde;
+package br.edu.fametro.cadastro_produtos.record;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -16,6 +16,6 @@ public record ProdutoRequest(
         float precoUnitario,
 
         @NotNull(message = "A quantidade em estoque é obrigatória")
-        @PositiveOrZero(message = "A quantidade em estoque não pode ser negativa")
+        @Positive(message = "A quantidade em estoque não pode ser negativa")
         Integer quantidadeEstoque
 ) {}
